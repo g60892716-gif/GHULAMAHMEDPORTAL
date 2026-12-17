@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHULAM AHMED PORTAL</title>
+
+<style>
+:root {
+ --primary:#087b52;
+ --dark:#063d2c;
+ --bg:#f3f7f5;
+ --white:#fff;
+ --border:#e5ece8;
+ --text:#263a31;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text)}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+/* LOGIN */
+.login-screen{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:linear-gradient(135deg,#063d2c,#12a16c)
+}
+.login-box{
+ background:white;padding:35px;border-radius:16px;
+ width:100%;max-width:390px;text-align:center
+}
+.logo{
+ background:var(--primary);color:white;width:52px;height:52px;
+ border-radius:12px;display:grid;place-items:center;
+ font-size:22px;font-weight:bold
+}
+.login-box .logo{margin:0 auto 15px}
+.login-box h2{font-size:22px}
+.login-box p{font-size:12px;color:var(--primary);margin:8px 0 20px}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid var(--border);border-radius:8px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+.primary,.login-box button{
+ background:var(--primary);color:white;padding:12px 18px;
+ border-radius:8px;font-weight:bold
+}
+.login-box button{width:100%;margin-top:12px}
+.login-box small{display:block;margin-top:15px;color:#777}
+
+/* LAYOUT */
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;background:var(--dark);color:white;
+ padding:17px 13px;display:flex;flex-direction:column;
+ flex-shrink:0;min-height:100vh
+}
+.brand{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:20px}
+.brand small{display:block;color:#a8d9bf;font-size:10px;margin-top:5px}
+.menu-label{color:#9ac4ad;font-size:10px;padding:12px;letter-spacing:1px}
+nav{display:grid;gap:4px}
+.nav{
+ color:#d6e9df;background:transparent;text-align:left;
+ padding:12px;border-radius:7px;font-size:13px
+}
+.nav:hover,.nav.active{background:#13865d;color:white}
+.logout{color:#ffb6b6}
+.sidebar-footer{margin-top:auto;padding:20px 8px 5px;font-size:11px;color:#a1c5b3}
+
+.main{flex:1;min-width:0}
+.topbar{
+ background:white;padding:15px 22px;min-height:76px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;border-bottom:1px solid var(--border)
+}
+.topbar h3{font-size:15px}
+.topbar small{display:block;color:#819089;font-size:11px;margin-top:5px}
+.menu-toggle{display:none;padding:10px;background:#e9f7f0;border-radius:7px}
+.user{display:flex;align-items:center;gap:9px;font-size:12px}
+.avatar{
+ width:38px;height:38px;border-radius:50%;background:#e9f7f0;
+ color:var(--primary);display:grid;place-items:center;font-weight:bold
+}
+.content{padding:25px;min-height:calc(100vh - 120px)}
+footer{background:white;text-align:center;padding:15px;color:#819089;font-size:11px}
+
+/* DASHBOARD */
+.page-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px;margin-bottom:22px
+}
+.page-heading h1{font-size:23px}
+.page-heading p{font-size:12px;color:#819089;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.stat-card,.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:12px;padding:19px
+}
+.stat-icon{
+ width:40px;height:40px;background:#e9f7f0;color:var(--primary);
+ display:grid;place-items:center;border-radius:9px;margin-bottom:12px
+}
+.stat-card p{font-size:12px;color:#819089}
+.stat-card h2{font-size:26px;margin-top:7px}
+.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.panel h3{font-size:16px;margin-bottom:15px}
+.activity-item{
+ padding:12px 0;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;gap:10px;font-size:12px
+}
+
+/* TABLES */
+.search{max-width:280px;margin-bottom:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{
+ padding:13px 10px;text-align:left;
+ border-bottom:1px solid var(--border);font-size:12px
+}
+th{background:#f8fbf9;color:#819089}
+.action{
+ padding:7px 10px;border-radius:6px;background:#e9f7f0;
+ color:var(--primary);font-size:11px;margin:2px
+}
+.delete{background:#fff0f0;color:#d33}
+.empty{text-align:center;padding:30px;color:#819089}
+.badge{padding:5px 9px;background:#e9f7f0;color:var(--primary);border-radius:15px;font-size:10px}
+
+/* MODAL */
+.modal{
+ position:fixed;inset:0;background:#0008;display:grid;
+ place-items:center;padding:15px;z-index:20
+}
+.modal-box{
+ background:white;padding:25px;width:100%;max-width:460px;
+ border-radius:13px;max-height:90vh;overflow-y:auto
+}
+.modal-heading{display:flex;justify-content:space-between;margin-bottom:15px}
+.modal-heading button{background:none;font-size:20px}
+.field-label{display:block;font-size:12px;font-weight:bold;margin-top:10px}
+.toast{
+ display:none;position:fixed;right:20px;bottom:20px;
+ padding:13px 18px;background:var(--dark);color:white;
+ border-radius:8px;z-index:30;font-size:12px
+}
+.toast.show{display:block}
+
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .sidebar{
+  position:fixed;top:0;left:-265px;height:100vh;
+  width:255px;z-index:15;overflow-y:auto;transition:.25s
+ }
+ .sidebar.open{left:0}
+ .menu-toggle{display:block}
+ .topbar{padding:12px}
+ .topbar h3{font-size:11px}
+ .user div:last-child{display:none}
+ .content{padding:15px}
+ .stats{gap:9px}
+ .stat-card{padding:13px}
+ .stat-card h2{font-size:21px}
+ .page-heading h1{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+ <form class="login-box" id="loginForm">
+  <div class="logo">GA</div>
+  <h2>GHULAM AHMED</h2>
+  <p>EDUCATIONAL MANAGEMENT PORTAL</p>
+  <input id="username" placeholder="Username" required>
+  <input id="password" type="password" placeholder="Password" required>
+  <button type="submit">LOGIN TO PORTAL</button>
+  <small>Demo Login: admin / admin123</small>
+ </form>
+</div>
+
+<!-- MAIN PORTAL -->
+<div class="app hidden" id="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">GA</div>
+  <div><b>GHULAM AHMED</b><small>ICT PORTAL</small></div>
+ </div>
+
+ <div class="menu-label">MAIN MENU</div>
+
+ <nav id="navigation">
+  <button class="nav active" data-page="Dashboard">▦ Dashboard</button>
+  <button class="nav" data-page="Students Management">♙ Students Management</button>
+  <button class="nav" data-page="Teachers Management">♟ Teachers Management</button>
+  <button class="nav" data-page="Courses Management">▤ Courses Management</button>
+  <button class="nav" data-page="Lectures">▣ Lectures</button>
+  <button class="nav" data-page="Assignments">✎ Assignments</button>
+  <button class="nav" data-page="Examinations">▧ Examinations</button>
+  <button class="nav" data-page="Results">◉ Results</button>
+  <button class="nav" data-page="Attendance">✓ Attendance</button>
+  <button class="nav" data-page="Certificates">♜ Certificates</button>
+  <button class="nav" data-page="Messages">✉ Messages</button>
+  <button class="nav" data-page="Reports">▥ Reports</button>
+ </nav>
+
+ <div class="menu-label">ACCOUNT</div>
+ <nav>
+  <button class="nav" data-page="Settings">⚙ Settings</button>
+  <button class="nav" data-page="Profile">♙ Profile</button>
+  <button class="nav logout" id="logoutBtn">⇥ Logout</button>
+ </nav>
+
+ <div class="sidebar-footer">© 2026 GHULAM AHMED PORTAL</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <div>
+   <h3>GHULAM AHMED ICT PORTAL</h3>
+   <small>Educational Management System</small>
+  </div>
+  <div class="user">
+   <div class="avatar">GA</div>
+   <div><b id="headerUser">Administrator</b><small>Portal Admin</small></div>
+  </div>
+ </header>
+
+ <section class="content" id="pageContent"></section>
+
+ <footer>GHULAM AHMED ICT PORTAL | All Rights Reserved</footer>
+</main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal hidden" id="modal">
+ <form class="modal-box" id="recordForm">
+  <div class="modal-heading">
+   <h3 id="modalTitle">Add Record</h3>
+   <button type="button" id="closeModal">✕</button>
+  </div>
+  <div id="formFields"></div>
+  <button class="primary" type="submit" style="width:100%;margin-top:15px">SAVE RECORD</button>
+ </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* PORTAL DATA CONFIGURATION */
+
+const $ = id => document.getElementById(id);
+
+const sections = {
+ "Students Management":["Student Name","Student ID","Email","Phone","Course"],
+ "Teachers Management":["Teacher Name","Teacher ID","Email","Phone","Subject"],
+ "Courses Management":["Course Name","Course ID","Duration","Teacher","Description"],
+ "Lectures":["Lecture Title","Course","Teacher","Date","Description"],
+ "Assignments":["Assignment Title","Course","Due Date","Description"],
+ "Examinations":["Exam Name","Course","Exam Date","Total Marks"],
+ "Results":["Student Name","Student ID","Course","Marks","Grade"],
+ "Attendance":["Student Name","Student ID","Date","Status","Remarks"],
+ "Certificates":["Student Name","Course","Certificate ID","Issue Date"],
+ "Messages":["Sender","Subject","Date","Message"],
+ "Reports":["Report Name","Category","Date","Description"]
+};
+
+let currentPage = "Dashboard";
+let editingIndex = null;
+let toastTimer;
+
+/* SAFE HTML TEXT */
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+/* LOCAL STORAGE */
+function loadData(type){
+ try{
+  return JSON.parse(localStorage.getItem("ga_"+type)) || [];
+ }catch{
+  return [];
+ }
+}
+
+function saveData(type,data){
+ localStorage.setItem("ga_"+type,JSON.stringify(data));
+}
+
+/* NOTIFICATION */
+function notify(message){
+ const toast=$("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+/* DEMO LOGIN - NOT PRODUCTION AUTHENTICATION */
+$("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if($("username").value==="admin" &&
+    $("password").value==="admin123"){
+  sessionStorage.setItem("ga_login","true");
+  showApp();
+  notify("Welcome to GHULAM AHMED PORTAL");
+ }else{
+  notify("Incorrect username or password");
+ }
+});
+
+function showApp(){
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ renderPage("Dashboard");
+}
+
+if(sessionStorage.getItem("ga_login")==="true"){
+ showApp();
+}
+
+/* LOGOUT */
+$("logoutBtn").addEventListener("click",()=>{
+ sessionStorage.removeItem("ga_login");
+ $("app").classList.add("hidden");
+ $("loginScreen").classList.remove("hidden");
+ $("loginForm").reset();
+ $("sidebar").classList.remove("open");
+});
+
+/* MOBILE MENU */
+$("menuToggle").addEventListener("click",()=>{
+ $("sidebar").classList.toggle("open");
+});
+
+/* NAVIGATION */
+$("navigation").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-page]");
+ if(!btn)return;
+ renderPage(btn.dataset.page);
+ $("sidebar").classList.remove("open");
+});
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  btn.classList.add("active");
+ });
+});
+
+/* PAGE HEADER */
+function heading(title,description,button=""){
+ return `<div class="page-heading">
+ <div><h1>${escapeHTML(title)}</h1>
+ <p>${escapeHTML(description)}</p></div>
+ ${button}</div>`;
+}
+
+/* DASHBOARD */
+function dashboard(){
+ const names=Object.keys(sections);
+ const icons=["♙","♟","▤","▣","✎","▧","◉","✓","♜","✉","▥"];
+
+ const counts=names.map((name,i)=>({
+  name,count:loadData(name).length,icon:icons[i]
+ }));
+
+ return heading("Dashboard","Welcome to GHULAM AHMED ICT PORTAL")+
+ `<div class="stats">
+ ${counts.slice(0,4).map(x=>`
+ <div class="stat-card">
+ <div class="stat-icon">${x.icon}</div>
+ <p>${escapeHTML(x.name)}</p><h2>${x.count}</h2>
+ </div>`).join("")}
+ </div>
+ <div class="stats">
+ ${counts.slice(4,8).map(x=>`
+ <div class="stat-card">
+ <div class="stat-icon">${x.icon}</div>
+ <p>${escapeHTML(x.name)}</p><h2>${x.count}</h2>
+ </div>`).join("")}
+ </div>
+ <div class="dashboard-grid">
+ <div class="panel">
+ <h3>Management Overview</h3>
+ ${counts.map(x=>`
+ <div class="activity-item">
+ <span>${escapeHTML(x.name)}</span><b>${x.count}</b>
+ </div>`).join("")}
+ </div>
+ <div class="panel">
+ <h3>Quick Actions</h3>
+ ${names.slice(0,5).map(x=>`
+ <div class="activity-item">
+ <span>${escapeHTML(x)}</span>
+ <button class="action" onclick="renderPage('${x}')">Manage →</button>
+ </div>`).join("")}
+ </div>
+ </div>`;
+}
+
+/* TABLE ROWS */
+function tableRows(data,page){
+ if(!data.length){
+  return `<tr><td colspan="${sections[page].length+1}" class="empty">
+  No records available. Click Add Record.
+  </td></tr>`;
+ }
+
+ return data.map((record,index)=>`
+ <tr>
+ ${sections[page].map(field=>`
+ <td>${escapeHTML(record[field]||"-")}</td>`).join("")}
+ <td>
+ <button class="action" onclick="editRecord(${index})">Edit</button>
+ <button class="action delete" onclick="deleteRecord(${index})">Delete</button>
+ </td>
+ </tr>`).join("");
+}
+
+/* MAIN PAGE RENDER */
+function renderPage(page){
+ currentPage=page;
+
+ document.querySelectorAll(".nav").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
+
+ if(page==="Dashboard"){
+  $("pageContent").innerHTML=dashboard();
+  return;
+ }
+
+ if(page==="Profile"){
+  $("pageContent").innerHTML=
+  heading("Profile","Administrator account information")+
+  `<div class="panel">
+  <h3>Administrator Profile</h3>
+  <p>Name: Administrator</p><br>
+  <p>Portal: GHULAM AHMED ICT PORTAL</p><br>
+  <p>Role: Portal Administrator</p><br>
+  <p>Account: Demo Session</p>
+  </div>`;
+  return;
+ }
+
+ if(page==="Settings"){
+  $("pageContent").innerHTML=
+  heading("Settings","Manage portal preferences")+
+  `<div class="panel">
+  <h3>Portal Settings</h3>
+  <label class="field-label">Portal Name</label>
+  <input id="portalName" value="GHULAM AHMED ICT PORTAL">
+  <label class="field-label">Portal Theme</label>
+  <select id="portalTheme">
+  <option value="green">Emerald Green</option>
+  <option value="blue">Ocean Blue</option>
+  </select>
+  <button class="primary" onclick="saveSettings()">Save Settings</button>
+  <hr style="margin:20px 0;border:0;border-top:1px solid #eee">
+  <h3>Data Management</h3>
+  <button class="primary" onclick="exportData()">Export All Data</button>
+  <button class="action delete" onclick="clearAllData()">Clear All Data</button>
+  </div>`;
+  loadSettings();
+  return;
+ }
+
+ if(!sections[page])return;
+
+ $("pageContent").innerHTML=
+ heading(page,"Manage, search, add, edit and delete records",
+ `<button class="primary" onclick="openModal()">+ Add Record</button>`)
+ +`<div class="panel">
+ <input class="search" id="searchInput"
+ placeholder="Search records..." oninput="filterTable()">
+ <div class="table-wrap">
+ <table>
+ <thead><tr>
+ ${sections[page].map(f=>`<th>${escapeHTML(f)}</th>`).join("")}
+ <th>Actions</th>
+ </tr></thead>
+ <tbody id="tableBody">${tableRows(loadData(page),page)}</tbody>
+ </table>
+ </div></div>`;
+}
+
+/* SEARCH */
+function filterTable(){
+ const query=$("searchInput").value.toLowerCase();
+
+ const data=loadData(currentPage).filter(record=>
+ Object.values(record).some(value=>
+ String(value).toLowerCase().includes(query)
+ ));
+
+ $("tableBody").innerHTML=tableRows(data,currentPage);
+}
+
+/* ADD / EDIT FORM */
+function openModal(index=null){
+ editingIndex=index;
+ const fields=sections[currentPage];
+ const old=index===null?{}:loadData(currentPage)[index];
+
+ $("modalTitle").textContent=index===null?"Add New Record":"Edit Record";
+
+ $("formFields").innerHTML=fields.map((field,i)=>`
+ <label class="field-label">${escapeHTML(field)}</label>
+ ${["Description","Message","Remarks"].includes(field)
+ ?`<textarea name="field${i}" placeholder="${escapeHTML(field)}">${escapeHTML(old[field]||"")}</textarea>`
+ :`<input name="field${i}" placeholder="${escapeHTML(field)}"
+ value="${escapeHTML(old[field]||"")}" required>`}
+ `).join("");
+
+ $("modal").classList.remove("hidden");
+}
+
+/* CLOSE MODAL */
+$("closeModal").addEventListener("click",()=>{
+ $("modal").classList.add("hidden");
+});
+
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal"))$("modal").classList.add("hidden");
+});
+
+/* SAVE RECORD */
+$("recordForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const fields=sections[currentPage];
+ const formData=new FormData(e.target);
+ const record={};
+
+ fields.forEach((field,i)=>{
+  record[field]=String(formData.get("field"+i)||"").trim();
+ });
+
+ const data=loadData(currentPage);
+
+ if(editingIndex===null){
+  data.push(record);
+ }else{
+  data[editingIndex]=record;
+ }
+
+ saveData(currentPage,data);
+ $("modal").classList.add("hidden");
+ renderPage(currentPage);
+ notify(editingIndex===null?"Record Added Successfully":"Record Updated Successfully");
+});
+
+/* EDIT */
+function editRecord(index){
+ openModal(index);
+}
+
+/* DELETE */
+function deleteRecord(index){
+ if(!confirm("Are you sure you want to delete this record?"))return;
+
+ const data=loadData(currentPage);
+ data.splice(index,1);
+ saveData(currentPage,data);
+ renderPage(currentPage);
+ notify("Record Deleted Successfully");
+}
+
+/* SETTINGS */
+function saveSettings(){
+ localStorage.setItem("ga_portal_name",$("portalName").value);
+ localStorage.setItem("ga_portal_theme",$("portalTheme").value);
+ notify("Settings Saved");
+}
+
+function loadSettings(){
+ $("portalName").value=localStorage.getItem("ga_portal_name")||"GHULAM AHMED ICT PORTAL";
+ $("portalTheme").value=localStorage.getItem("ga_portal_theme")||"green";
+}
+
+/* EXPORT JSON */
+function exportData(){
+ const allData={};
+
+ Object.keys(sections).forEach(name=>{
+  allData[name]=loadData(name);
+ });
+
+ const blob=new Blob(
+ [JSON.stringify(allData,null,2)],
+ {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="GHULAM-AHMED-PORTAL-DATA.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ notify("Data Exported Successfully");
+}
+
+/* CLEAR DATA */
+function clearAllData(){
+ if(!confirm("Delete all portal records from this browser?"))return;
+
+ Object.keys(sections).forEach(name=>{
+  localStorage.removeItem("ga_"+name);
+ });
+
+ renderPage("Settings");
+ notify("All Records Cleared");
+}
+
+</script>
+</body>
+</html>
